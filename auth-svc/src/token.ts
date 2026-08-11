@@ -2,13 +2,16 @@
 
 import crypto from "node:crypto";
 
-const DEFAULT_KEY = "aegis-demo-signing-key-v1";
+/** Demo key rotation (PR #500 style) — isolated auth-svc change. */
+const DEFAULT_KEY = "aegis-demo-signing-key-v2";
+const KEY_VERSION = "v2";
 
 function signingKey(): Buffer {
   return Buffer.from(process.env.AUTH_SIGNING_KEY ?? DEFAULT_KEY);
 }
 
-export function issueToken(subject: string, ttlSeconds = 3600) {
+/** Default TTL shortened slightly under rotated key policy. */
+export function issueToken(subject: string, ttlSeconds = 1800) {
   const exp = Math.floor(Date.now() / 1000) + ttlSeconds;
   const raw = `${subject}:${exp}`;
   const sig = crypto.createHmac("sha256", signingKey()).update(raw).digest("hex");
@@ -16,6 +19,7 @@ export function issueToken(subject: string, ttlSeconds = 3600) {
     token: `${subject}.${exp}.${sig}`,
     expires_at: exp,
     subject,
+    key_version: KEY_VERSION,
   };
 }
 
