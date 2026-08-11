@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.logs/
+.pids/
+.env
+.env.local
+*.log
+.DS_Store
+coverage/
+.venv/
+__pycache__/

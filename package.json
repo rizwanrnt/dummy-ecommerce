@@ -1,0 +1,35 @@
+{
+  "name": "dummy-ecommerce",
+  "private": true,
+  "version": "1.0.0",
+  "description": "AEGIS demo e-commerce — Node.js + React + TypeScript + MongoDB microservices",
+  "workspaces": [
+    "packages/*",
+    "payment-svc",
+    "order-svc",
+    "inventory-svc",
+    "auth-svc",
+    "notification-svc",
+    "web"
+  ],
+  "scripts": {
+    "mongo:up": "docker compose up -d mongo",
+    "mongo:down": "docker compose down",
+    "dev:payment": "npm run dev -w payment-svc",
+    "dev:order": "npm run dev -w order-svc",
+    "dev:inventory": "npm run dev -w inventory-svc",
+    "dev:auth": "npm run dev -w auth-svc",
+    "dev:notification": "npm run dev -w notification-svc",
+    "dev:web": "npm run dev -w web",
+    "dev:services": "concurrently -n pay,inv,ord,auth,ntf -c blue,green,yellow,magenta,cyan \"npm run dev -w payment-svc\" \"npm run dev -w inventory-svc\" \"npm run dev -w order-svc\" \"npm run dev -w auth-svc\" \"npm run dev -w notification-svc\"",
+    "dev": "npm run mongo:up && concurrently -n pay,inv,ord,auth,ntf,web -c blue,green,yellow,magenta,cyan,white \"npm run dev -w payment-svc\" \"npm run dev -w inventory-svc\" \"npm run dev -w order-svc\" \"npm run dev -w auth-svc\" \"npm run dev -w notification-svc\" \"npm run dev -w web\"",
+    "build": "npm run build -w @aegis-demo/shared && npm run build -w payment-svc -w inventory-svc -w order-svc -w auth-svc -w notification-svc -w web"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "typescript": "^5.8.2"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
