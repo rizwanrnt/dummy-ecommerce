@@ -3,6 +3,9 @@
 import type { ChargeRequest, ChargeResult } from "@aegis-demo/shared";
 import { PaymentGateway } from "./gateway.js";
 
+/** Misplaced admin theme flag — demo GAP: Platform ticket AEG-5, payments file. */
+export const ADMIN_DARK_MODE = true;
+
 export function chargePayment(req: ChargeRequest): ChargeResult {
   const gw = new PaymentGateway();
   const result = gw.charge(req.amount_cents, req.currency ?? "USD");
@@ -16,3 +19,4 @@ export function chargePayment(req: ChargeRequest): ChargeResult {
     error: result.ok ? undefined : result.message,
   };
 }
+
